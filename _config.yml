@@ -1,0 +1,14 @@
+title: دفتر سجاد
+description: دفتر سجاد، نوشته‌های سجاد فلاحی، دانشجوی مهندسی کامپیوتر، دربارهٔ تکنولوژی، کارآفرینی و تجربه‌های یادگیری
+lang: fa
+url: https://sajjadfallahi2006-sketch.github.io
+baseurl: ""
+repository: sajjadfallahi2006-sketch/sajjadfallahi2006-sketch.github.io
+timezone: Asia/Tehran
+theme: null
+markdown: kramdown
+collections:
+  notes:
+    output: true
+    permalink: /posts/:name/
+exclude: [README.md, GUIDE.md, Gemfile, Gemfile.lock, tools, tests, node_modules]

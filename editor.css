@@ -1,0 +1,92 @@
+.studio .mast{position:sticky;top:0;z-index:5}
+.studio .bar{gap:20px;min-height:77px;justify-content:space-between}
+.studio .brand{font-size:1.55rem}
+.studio-actions,.desk-top,.desk-base,.ribbon,.stats,.quick,.draft-line,.mode-tabs{display:flex;align-items:center;gap:12px}
+.studio-actions{margin-inline-start:auto;gap:8px}
+.studio .icon.labelled{font-size:.963rem;font-weight:580;gap:7px}
+.studio-actions .btn{min-height:42px}
+.studio-actions [aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.save-state,.stats,.studio small,.studio .quiet{color:var(--sub);font-size:.92rem;font-weight:440;line-height:1.85}
+.save-state{display:flex;align-items:center;gap:7px;padding-inline-start:18px;border-inline-start:1px solid var(--line);font-size:.875rem}
+.save-state.problem{color:var(--accent)}
+.desk{width:min(89%,800px);margin:44px auto 80px}
+.desk-top,.desk-base,.draft-line{justify-content:space-between}
+.desk-top{margin:0 0 15px;flex-wrap:wrap}
+.desk-top h1{font-size:1.04rem;letter-spacing:0;font-weight:660;color:var(--accent)}
+.stats{flex-wrap:wrap;gap:10px;font-size:.88rem}
+.stats span+span{border-inline-start:1px solid var(--line);padding-inline-start:10px}
+.desk textarea{width:100%;background:transparent;padding:0;border:0;border-radius:0;resize:none;display:block;min-width:0;outline:none;overflow-y:hidden;line-height:2.08}
+.desk textarea:focus-visible{outline:0}
+.desk textarea:focus::placeholder{opacity:.68}
+.title-input{font-size:clamp(1.7rem,3.8vw,2.25rem);line-height:1.6!important;font-weight:870;letter-spacing:-.03em}
+#body{font-size:1.195rem;min-height:42vh;white-space:pre-wrap;scroll-margin-block:155px;caret-color:var(--accent)}
+.ribbon{position:sticky;top:78px;background:var(--bg);z-index:2;border-block:1px solid var(--line);margin:23px 0;padding:9px 0;gap:6px;flex-wrap:wrap;color:var(--text)}
+.ribbon button{font-weight:550;min-height:38px;min-width:38px;border-radius:8px}
+.ribbon button:not(.labelled){font-family:Arial,sans-serif;font-size:1.1rem}
+.ribbon .labelled{margin-inline-start:auto;font-size:.95rem}
+.ribbon button:hover{background:var(--soft)}
+.ribbon .vline{margin:0 3px}
+.ribbon svg{width:19px;height:19px}
+.desk-base{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.studio #proof h1{font-size:clamp(1.8rem,3.2vw,2.3rem);margin-bottom:15px}
+.studio #proof .meta{margin-bottom:20px}
+.studio label:not(.sr),legend{font-weight:630;display:block;font-size:1rem;margin:14px 0 6px}
+.studio fieldset{border:0;padding:0;margin-top:12px}
+.studio legend{padding:0}
+.studio small{display:block;margin:7px 0;font-size:.88rem}
+.studio dialog{width:min(94%,600px);padding:24px 27px;margin:6vh auto;max-height:88vh;max-height:88dvh}
+.studio dialog input,.studio dialog textarea{width:100%;border:1px solid var(--line);background:var(--bg);resize:vertical}
+.studio dialog textarea{line-height:1.95}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.quick{flex-wrap:wrap;margin:19px 0}
+.studio dialog h3{margin:24px 0 4px;font-size:1rem;color:var(--accent);font-weight:650}
+.dialog-foot{margin-top:17px;text-align:left}
+.draft-line{border-bottom:1px solid var(--line);padding:9px 0}
+.draft-line button{font-size:1rem;text-align:right;font-weight:610;min-height:40px;padding-inline:0;overflow-wrap:anywhere;flex-wrap:wrap;justify-content:flex-start}
+.draft-line button small{display:block;font-size:.86rem;margin:0;color:var(--sub)}
+.draft-line button.remove{font-size:.9rem;font-weight:490;flex-shrink:0;color:var(--sub);padding-inline:6px}
+.draft-line button.remove:hover{color:var(--accent)}
+.help{margin:25px 0 12px;color:var(--text);font-size:.97rem}
+.help summary{cursor:pointer;font-weight:620;color:var(--accent)}
+.help ol{padding-inline-start:20px}.help p{margin:10px 0}
+#covers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#covers button{overflow:hidden;padding:0;border:2px solid transparent;outline-offset:1px;border-radius:10px;aspect-ratio:16/9;width:100%;background:var(--bg);position:relative}
+#covers button img{width:100%;height:100%;object-fit:cover}
+#covers button[aria-pressed=true]{border-color:var(--accent)}
+#covers button[aria-pressed=true]:after{content:"✓";position:absolute;color:var(--on);background:var(--accent);border-radius:50%;width:23px;height:23px;line-height:23px;top:5px;right:5px}
+#covers .no-photo{aspect-ratio:auto;font-size:.94rem;grid-column:span 3;padding:6px}
+#confirm-summary{padding:15px 0}
+#confirm-summary h3{font-size:1.2rem;margin:0;color:var(--fg)}
+.mode-tabs{gap:4px;padding:4px;background:var(--soft);border-radius:11px;margin:20px 0 16px}
+.mode-tabs button{flex:1;padding:9px 5px;border-radius:8px;font-size:.96rem;font-weight:630}
+.mode-tabs button[aria-pressed=true]{background:var(--sheet);color:var(--accent);box-shadow:0 1px 5px #0001}
+#send{width:100%;margin-top:10px}
+.studio #delivery,.studio #notice{font-size:.98rem;background:var(--soft);border-radius:12px;padding:14px 16px;margin:14px 0;color:var(--text)}
+.studio #delivery.error,.studio #notice.error{background:var(--tint)}
+#published-actions:not([hidden]){display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:741px) and (max-width:930px){
+ .studio .bar{gap:10px}.studio-actions{gap:4px}.studio .save-state{padding-inline-start:8px;max-width:155px;font-size:.83rem}
+}
+@media(max-width:740px){
+ .studio .bar{min-height:88px;flex-wrap:wrap;gap:0 4px;padding:8px 0 5px}
+ .studio .save-state{order:3;flex-basis:100%;padding:0;border:0;font-size:.84rem;margin-top:3px}
+ .studio .brand{font-size:1.37rem}.studio-actions{gap:3px}
+ .studio .icon.labelled>span:last-child,.ribbon .labelled>span:last-child{display:none}
+ .studio-actions .btn{padding:7px 13px;min-height:39px;font-size:.91rem}
+ .studio .icon{min-width:34px;padding:6px}
+ .ribbon{top:89px;gap:4px;margin:17px 0;padding:8px 0}
+ .ribbon .vline{display:none}.ribbon button{min-width:32px;min-height:37px;padding:4px}
+ .desk{margin-top:26px;width:91%}.stats{font-size:.84rem;gap:6px}
+ .desk-top{gap:6px 12px}.desk-top h1{font-size:1rem}
+ #body{font-size:1.09rem;min-height:44vh}
+ .studio dialog{padding:17px;margin:4vh auto;max-height:91dvh}
+ .studio dialog .btn,.desk-base .btn{font-size:.92rem;padding:8px 13px}
+}
+@media(max-width:425px){
+ .studio .bar{width:94%}.studio .brand{font-size:1.2rem;gap:4px}.studio .brand img{width:25px}
+ .studio .icon{min-width:31px;padding:4px}.studio-actions .btn{padding-inline:10px}
+ .ribbon{gap:1px;justify-content:space-between}.ribbon .labelled{margin:0}.ribbon button{min-width:29px}
+ .ribbon button:not(.labelled){font-size:1rem}
+ .studio dialog .quick{gap:8px}
+ .mode-tabs button{font-size:.89rem}
+}

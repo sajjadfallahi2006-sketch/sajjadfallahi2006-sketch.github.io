@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta name="description" content="{{ page.blurb | default: site.description | escape }}">
+  <meta name="author" content="سجاد فلاحی">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:type" content="{% if page.uid %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="دفتر سجاد">
+  <meta property="og:title" content="{{ page.headline | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.blurb | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  {% assign card = 'day' %}{% if page.art == 'debug' or page.art == 'mind' or page.art == 'gate' or page.art == 'book' or page.art == 'night' or page.art == 'time' or page.art == 'cosmos' or page.art == 'path' or page.art == 'train' %}{% assign card = page.art %}{% endif %}
+  <meta property="og:image" content="{{ site.url }}/images/{{ card }}.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>{% if page.headline %}{{ page.headline | escape }} | دفتر سجاد{% else %}دفتر سجاد | نوشته‌های سجاد فلاحی{% endif %}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed.xml" title="دفتر سجاد">
+  {% if page.uid %}<base href="../../">{% endif %}
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="vazir.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="blog.js"></script>
+</head>
+<body data-article="{{ page.uid | escape }}">
+  <a class="skip" href="#content">پرش به محتوا</a>
+  <div id="progress" aria-hidden="true"></div>
+  <header class="mast">
+    <div class="frame bar">
+      <a class="brand" href="./" aria-label="دفتر سجاد، خانه"><img src="mark.svg" width="38" height="38" alt="">دفتر سجاد</a>
+      <nav id="menu" aria-label="منوی اصلی">
+        <a href="./" data-view="home">خانه</a>
+        <a href="#archive" data-view="archive">آرشیو</a>
+        <a href="#topics" data-view="topics">موضوعات</a>
+        <a href="#library" data-view="library">کتابخانه</a>
+        <a href="#about" data-view="about">دربارهٔ من</a>
+      </nav>
+      <div class="tools">
+        <a class="write btn" href="editor.html" aria-label="نوشتن مطلب جدید"><span data-icon="pen"></span><span class="write-text">نوشتن</span></a>
+        <button type="button" class="icon" data-action="theme" aria-label="حالت شب" title="تغییر روشنایی"></button>
+        <span class="vline"></span>
+        <button type="button" class="icon" data-action="search" aria-label="جست‌وجو" title="جست‌وجو (/)"><span data-icon="search"></span></button>
+        <button type="button" class="icon mobile" data-action="menu" aria-label="منو" aria-controls="menu" aria-expanded="false"><span data-icon="menu"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="content" class="frame" tabindex="-1">
+    {% if page.uid %}
+    <article class="inner">
+      <a href="./" class="more">دفتر سجاد</a>
+      <h1>{{ page.headline | escape }}</h1>
+      <div class="prose">{{ page.prose | escape | newline_to_br }}</div>
+    </article>
+    {% else %}
+    <div class="hero" id="welcome">
+      <div class="intro">
+        <h1>سلام، <span>سجاد فلاحی‌ام<svg aria-hidden="true" viewBox="0 0 260 14" preserveAspectRatio="none"><path fill="currentColor" d="M1 12Q94 -5 233 5L258 10Q138 3 15 13L1 14 12 10Z"/></svg></span>.</h1>
+        <p>دانشجوی مهندسی کامپیوترم. اینجا از تکنولوژی، کارآفرینی و چیزهایی می‌نویسم که در مسیر یادگیری به آن‌ها برمی‌خورم.</p>
+        <div class="social">
+          <a class="btn" href="#library"><span data-icon="book"></span>کتابخانهٔ استارتاپ</a>
+          <a href="mailto:sajjadfallahi2006@gmail.com"><span data-icon="mail"></span>ایمیل</a>
+          <a href="https://github.com/sajjadfallahi2006-sketch" rel="me"><span data-icon="github"></span>گیت‌هاب</a>
+        </div>
+      </div>
+      <div class="scene">
+        <img class="day" src="images/day.webp" width="1550" height="722" fetchpriority="high" alt="مردی با دفتر و شال سرخ، رو به دریاچه و کلبه‌ای در کوهستان">
+        <img class="night" src="images/night.webp" width="1820" height="662" loading="lazy" alt="مردی پشت میز کارش، در سکوت شب به ماه و چراغ‌های شهر نگاه می‌کند">
+      </div>
+    </div>
+    <div id="feed">
+      <div class="section-title"><h2>تازه‌ترین نوشته‌ها</h2><a href="#archive" class="more">همهٔ نوشته‌ها</a></div>
+      {% assign entries = site.notes | sort: 'stamp' | reverse %}
+      {% for post in entries limit:6 %}
+      <article class="row"><div><h3><a href=".{{ post.url }}">{{ post.headline | escape }}</a></h3><p>{{ post.blurb | escape }}</p></div></article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </main>
+  <footer>
+    <div class="frame foot">
+      <span>دفتر سجاد، نوشته‌های سجاد فلاحی</span>
+      <div>
+        <a href="#saved"><span data-icon="bookmark"></span>نشان‌شده‌ها</a>
+        <a href="mailto:sajjadfallahi2006@gmail.com">تماس</a>
+        <a href="{{ site.url }}/feed.xml"><span data-icon="rss"></span>خوراک RSS</a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="find" aria-labelledby="finder-title">
+    <div class="dialogbar"><h2 id="finder-title">جست‌وجو در دفتر سجاد</h2><button class="icon" data-action="close" aria-label="بستن"><span data-icon="close"></span></button></div>
+    <input id="query" type="search" autocomplete="off" placeholder="عنوان، موضوع یا بخشی از متن…" aria-label="جست‌وجو در نوشته‌ها و کتابخانه" autofocus>
+    <div id="results" aria-live="polite"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="application/json" id="journal">{% capture data %}{% include journal.json %}{% endcapture %}{{ data | replace: '<', '\u003c' }}</script>
+</body>
+</html>
