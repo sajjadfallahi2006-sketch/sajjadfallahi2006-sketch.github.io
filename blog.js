@@ -199,7 +199,6 @@ window.addEventListener('hashchange',()=>{if(finder.open)finder.close();render()
 render(false);
 // On the Sites mirror, GitHub Pages is the single source of new posts.
 if(!LIVE && location.protocol==='https:'){
-  $('.write').href=SITE+'/editor.html';
   fetchNotes(AbortSignal.timeout(9000)).then(next=>{
     if(JSON.stringify(next)===JSON.stringify(posts))return;
     posts=next;

@@ -90,3 +90,4 @@
  .studio dialog .quick{gap:8px}
  .mode-tabs button{font-size:.89rem}
 }
+#gate{max-width:520px;margin:10vh auto;line-height:2}#gate h1{font-size:1.75rem;margin-top:2rem}#gate input{width:100%;padding:12px;border:1px solid #999;border-radius:10px;margin-bottom:16px;background:transparent;color:inherit}#gate p{margin:16px 0}#gate [hidden]{display:none!important}

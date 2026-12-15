@@ -18,13 +18,28 @@ layout: null
   <link rel="stylesheet" href="editor.css?v=boat9">
   <script defer src="core.js?v=boat9"></script>
   <script defer src="publishing.js?v=boat9"></script>
-  <script defer src="editor.js?v=boat9"></script>
+  <script defer src="access.js?v=owner12"></script>
 </head>
 <body class="studio">
+  <main class="frame" id="gate">
+    <a class="brand" href="./">دفتر سجاد</a>
+    <h1>ورود نویسنده</h1>
+    <p>میز نوشتن فقط برای صاحب سایت باز می‌شود.</p>
+    <div hidden id="login">
+      <label for="key">توکن محدود گیت‌هاب</label>
+      <input type="password" dir="ltr" id="key" autocomplete="off" spellcheck="false">
+      <button class="btn" type="button" id="enter">ورود</button>
+      <p role="status" id="message"></p>
+      <p>توکن فقط برای تأیید حساب به گیت‌هاب فرستاده می‌شود و در سایت ذخیره نمی‌شود.</p>
+      <a class="more" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">ساخت توکن در گیت‌هاب</a>
+    </div>
+    <a class="more" id="original" href="https://sajjadfallahi2006-sketch.github.io/editor.html?v=owner12">ورود در دامنهٔ اصلی</a>
+  </main>
+  <template id="desk-template">
   <header class="mast">
     <div class="frame bar">
       <a class="brand" href="./" aria-label="بازگشت به دفتر سجاد"><img width="35" height="35" src="mark.svg" alt="">دفتر سجاد</a>
-      <span class="save-state" id="state" role="status">میز نوشتن</span>
+      <button id="leave" type="button">خروج</button><span class="save-state" id="state" role="status">میز نوشتن</span>
       <div class="studio-actions">
         <button class="icon" type="button" data-action="theme" aria-label="حالت شب"></button>
         <button id="manage" class="icon labelled" type="button" aria-label="نوشته‌ها و پیش‌نویس‌ها"><span data-icon="list"></span><span>نوشته‌ها</span></button>
@@ -140,5 +155,6 @@ layout: null
   </dialog>
   <div id="toast" role="status"></div>
   <script type="application/json" id="journal">{% capture data %}{% include journal.json %}{% endcapture %}{{ data | replace: '<', '\u003c' }}</script>
+  </template>
 </body>
 </html>
