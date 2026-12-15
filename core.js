@@ -17,7 +17,7 @@ const normalize=s=>s.toLocaleLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'�
 const topicLink=t=>'#topic/'+encodeURIComponent(t);
 const postLink=p=>LIVE?'posts/'+p.id+'/':'#post/'+p.id;
 const validURL=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:''}catch{return ''}};
-const titleOf={debug:'پشت رایانه',mind:'ذهن و ماشین',book:'مطالعه',gate:'دروازهٔ فردا',time:'زمان',cosmos:'کهکشان',path:'مسیر',train:'قطار شب',night:'شب و شهر',day:'کوهستان'};
+const titleOf={debug:'میز کار در باران',mind:'مکعب داده‌ها',book:'کتاب و پرندهٔ کاغذی',gate:'دروازهٔ فردا',time:'زمان',cosmos:'کهکشان',path:'مسیر',train:'قطار غروب',night:'دریاچهٔ ماه',day:'کوهستان'};
 const artSrc=id=>Object.hasOwn(titleOf,id)?'images/'+id+'.webp':validURL(id);
 function cover(p,hero=false){
   const src=artSrc(p.image);

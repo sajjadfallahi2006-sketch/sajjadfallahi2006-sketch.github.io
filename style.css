@@ -67,9 +67,9 @@ main{min-height:72vh;outline:none!important}
 .scene .day{mix-blend-mode:multiply;width:100%}
 .scene .night{display:none}
 .dark .scene .day{display:none}
-.dark .scene{position:absolute;inset:0 auto 0 0;width:79%;overflow:hidden;mask-image:linear-gradient(to right,#0000,#000 5%,#000 52%,#0000 73%)}
-.dark .scene .night{display:block;width:100%;height:100%;object-fit:cover;object-position:25% center;mask-image:linear-gradient(transparent,#000 15% 80%,transparent)}
-.dark .hero{min-height:405px}
+.dark .scene{position:absolute;inset:0 auto 0 0;width:61%;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 6% 72%,transparent 94%)}
+.dark .scene .night{display:block;width:100%;height:100%;object-fit:cover;object-position:36% center;mask-image:linear-gradient(transparent,#000 8% 89%,transparent)}
+.dark .hero{min-height:378px}
 .social{gap:17px;flex-wrap:wrap;font-size:.965rem;font-weight:580;color:var(--text)}
 .social a{display:inline-flex;align-items:center;gap:7px;line-height:1.65}
 .social a:last-child{border-inline-start:1px solid var(--line);padding-inline-start:17px}
@@ -179,7 +179,7 @@ dialog::backdrop{background:#0b0f1e77;backdrop-filter:blur(4px)}
   .hero{grid-template-columns:49% 49%;padding:44px 0 50px}
   .intro p{font-size:1.05rem;margin:14px 0 18px}
   .hero h1{font-size:clamp(1.75rem,4vw,2.35rem)}.hero .social{gap:10px}.hero .btn{padding:9px 10px}
-  .dark .hero{min-height:370px}.dark .scene .night{object-position:28% center}
+  .dark .hero{min-height:335px}.dark .scene .night{object-position:28% center}
   .row p{font-size:1rem}.row h3{font-size:1.23rem}.meta{font-size:.86rem;gap:9px}
 }
 @media(max-width:740px){
@@ -237,3 +237,9 @@ dialog::backdrop{background:#0b0f1e77;backdrop-filter:blur(4px)}
   .section-title h2{font-size:1.15rem}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
+
+.scene .day{mask-image:linear-gradient(90deg,transparent,#000 4% 97%,transparent)}
+.thumb{box-shadow:0 6px 20px rgb(34 40 56 / .08)}
+.section-title h2:before{width:32px;height:26px;border-radius:0;transform:none;background:var(--bright);mask:url(boat.svg) center/contain no-repeat}
+@media(min-width:741px){.dark .scene{top:6%;bottom:6%}}
+@media(max-width:740px){.section-title h2:before{width:24px;height:20px}.section-title h2{gap:7px}.dark .scene .night{mask-image:linear-gradient(transparent,#000 6% 91%,transparent)}}
