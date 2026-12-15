@@ -43,7 +43,7 @@ function row(p){
     ${metadata(p)}<h3><a href="${href}">${esc(p.title)}</a></h3>
     <p>${esc(p.summary)}</p>
     <div class="row-links"><a href="${href}" class="more" aria-label="ادامهٔ مطلب، ${esc(p.title)}">ادامهٔ مطلب</a>${favourite(p.id)}</div>
-  </div>${artSrc(p.image)?`<a href="${href}" tabindex="-1" aria-hidden="true" class="thumb">${cover(p)}</a>`:''}</article>`;
+  </div></article>`;
 }
 const listRows=arr=>arr.length?arr.map(row).join(''):blank('هنوز نوشته‌ای در این بخش نیست.');
 function feed(){
@@ -58,7 +58,7 @@ function article(p){
     <div class="resize-controls"><button data-action="bigger" aria-label="افزایش اندازهٔ متن">+‌آ</button><span id="reading-size" aria-live="polite">${number(size)}</span><button data-action="smaller" aria-label="کاهش اندازهٔ متن">−‌آ</button></div>
     <div><button data-action="share">${icon('link',18)}کپی لینک</button>${favourite(p.id)}</div>
    </div>
-   ${cover(p,true)}
+   
    <div class="prose">${prose(p.body)}</div>
    <div class="tags">${(p.tags||[]).map(t=>`<a href="#tag/${encodeURIComponent(t)}">#${esc(t)}</a>`).join('')}</div>
    <div class="discuss"><a class="btn muted" href="mailto:sajjadfallahi2006@gmail.com?subject=${encodeURIComponent(p.title)}">${icon('mail',19)}ارسال نظر با ایمیل</a>

@@ -13,9 +13,8 @@
   <meta property="og:title" content="{{ page.headline | default: site.title | escape }}">
   <meta property="og:description" content="{{ page.blurb | default: site.description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% assign card = 'day' %}{% if page.art == 'debug' or page.art == 'mind' or page.art == 'gate' or page.art == 'book' or page.art == 'night' or page.art == 'time' or page.art == 'cosmos' or page.art == 'path' or page.art == 'train' %}{% assign card = page.art %}{% endif %}
-  <meta property="og:image" content="{{ site.url }}/images/{{ card }}.webp">
-  <meta name="twitter:card" content="summary_large_image">
+  {% unless page.uid %}<meta property="og:image" content="{{ site.url }}/images/day.webp">{% endunless %}
+  <meta name="twitter:card" content="{% if page.uid %}summary{% else %}summary_large_image{% endif %}">
   <title>{% if page.headline %}{{ page.headline | escape }} | دفتر سجاد{% else %}دفتر سجاد | نوشته‌های سجاد فلاحی{% endif %}</title>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed.xml" title="دفتر سجاد">
@@ -70,7 +69,6 @@
       </div>
       <div class="scene">
         <img class="day" src="images/day.webp" width="1248" height="621" fetchpriority="high" alt="قایق کاغذی قرمز روی دریاچه، کاج و کلبه‌ای زیر آفتاب سرخ کوهستان">
-        <img class="night" src="images/night.webp" width="1248" height="621" loading="lazy" alt="هلال ماه و بازتاب ستارگان کنار قایق کاغذی و کلبهٔ روشن">
       </div>
     </div>
     <div id="feed">

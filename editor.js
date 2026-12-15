@@ -2,7 +2,7 @@
 const inputTitle=$('#headline'), inputBody=$('#body'), proof=$('#proof'), confirmBox=$('#confirmation');
 const prefix='daftar-v2:draft:', lastKey='daftar-v2:last';
 const freshDraft=()=>({key:makeKey(),id:'note-'+makeKey().slice(0,10),title:'',body:'',topic:'',summary:'',tags:[],image:'',slug:'',base:null,when:0});
-let catalog=embedded(),draft=freshDraft(),dirty=false,delay,busy=false,proposal=null,selected='',poll=0,proven=false,readyRevision='',selectedRange;
+let catalog=embedded(),draft=freshDraft(),dirty=false,delay,busy=false,proposal=null,poll=0,proven=false,readyRevision='',selectedRange;
 function info(message,warning=false){
   const n=$('#notice');
   n.textContent=message;
@@ -74,7 +74,7 @@ function showProof(on){
   $('#preview').innerHTML=icon(on?'pen':'preview')+'<span>'+(on?'ویرایش':'پیش‌نمایش')+'</span>';
   if(on){
     const p=assemble();
-    proof.innerHTML=`<h1>${esc(p.title||'بدون عنوان')}</h1>${metadata(p,false)}${cover(p,true)}<div class="prose">${prose(p.body)||'<p>هنوز متنی ننوشته‌ای.</p>'}</div><div class="tags">${p.tags.map(t=>'<span>#'+esc(t)+'</span>').join('')}</div>`;
+    proof.innerHTML=`<h1>${esc(p.title||'بدون عنوان')}</h1>${metadata(p,false)}<div class="prose">${prose(p.body)||'<p>هنوز متنی ننوشته‌ای.</p>'}</div><div class="tags">${p.tags.map(t=>'<span>#'+esc(t)+'</span>').join('')}</div>`;
   }else{resize(inputTitle);resize(inputBody)}
 }
 function openDraft(d){
@@ -162,38 +162,24 @@ $('#import-file').onchange=async e=>{
     loadDraft(d);changed();saveDraft();
   }catch{alert('فایل باز نشد. یک فایل متنی یا خروجی همین ویرایشگر را انتخاب کن.')}
 };
-function selectCover(value){
-  selected=value;
-  $$('[data-art]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.art===value)));
-}
-$('#covers').innerHTML=Object.entries(titleOf).map(([v,t])=>`<button data-art="${v}" aria-label="${t}" title="${t}"><img src="${artSrc(v)}" alt="${t}" loading="lazy"></button>`).join('')+'<button data-art="" class="no-photo">بدون تصویر</button>';
-$('#covers').onclick=e=>{
-  const b=e.target.closest('[data-art]');if(!b)return;
-  $('#image-url').value='';selectCover(b.dataset.art);
-};
-$('#image-url').oninput=e=>{if(e.target.value)selectCover('custom')};
 $('#settings').onclick=()=>{
   $('#topic').value=draft.topic;
   $('#sections').replaceChildren(...Array.from(new Set(catalog.map(p=>p.topic)),v=>new Option(v,v)));
   $('#summary').value=draft.summary;$('#keywords').value=draft.tags.join('، ');
   $('#slug').value=draft.slug;$('#slug').disabled=!!draft.base;
-  $('#image-url').value=validURL(draft.image);
-  selectCover(validURL(draft.image)?'custom':draft.image);
   $('#details').showModal();
 };
 function problem(field,text){
   field.setCustomValidity(text);field.reportValidity();field.addEventListener('input',()=>field.setCustomValidity(''),{once:true});
 }
 $('#apply').onclick=()=>{
-  const slug=$('#slug').value.trim().toLowerCase(),src=$('#image-url').value.trim();
+  const slug=$('#slug').value.trim().toLowerCase();
   if(slug&&!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))return problem($('#slug'),'مانند my-first-note بنویس.');
   if(!draft.base&&slug&&catalog.some(p=>p.id===slug))return problem($('#slug'),'نشانی قبلاً استفاده شده است.');
-  if(src&&!validURL(src))return problem($('#image-url'),'از یک نشانی عمومی با https استفاده کن.');
   draft.slug=draft.base?.id||slug;
   draft.summary=clean($('#summary').value).replace(/\s+/g,' ');
   draft.topic=clean($('#topic').value);
   draft.tags=[...new Set($('#keywords').value.split(/[,،]/).map(s=>clean(s).replace(/^#+/,'')).filter(Boolean))].slice(0,12);
-  draft.image=src?validURL(src):selected==='custom'?'':selected;
   changed();saveDraft();$('#details').close();
 };
 function wrap(prefix,suffix,placeholder){
