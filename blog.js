@@ -105,6 +105,7 @@ function route(){
 }
 function render(reset=true){
   [active,activeId]=route();
+  document.documentElement.dataset.section=active;
   collapse();
   const view=active,k=activeId;
   const item=posts.find(p=>p.id===k), g=guides.find(p=>p.id===k);

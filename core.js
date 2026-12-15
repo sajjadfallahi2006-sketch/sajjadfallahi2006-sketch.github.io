@@ -17,13 +17,8 @@ const normalize=s=>s.toLocaleLowerCase().replace(/ي|ى/g,'ی').replace(/ك/g,'�
 const topicLink=t=>'#topic/'+encodeURIComponent(t);
 const postLink=p=>LIVE?'posts/'+p.id+'/':'#post/'+p.id;
 const validURL=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:''}catch{return ''}};
-const titleOf={debug:'میز کار در باران',mind:'مکعب داده‌ها',book:'کتاب و پرندهٔ کاغذی',gate:'دروازهٔ فردا',time:'زمان',cosmos:'کهکشان',path:'مسیر',train:'قطار غروب',night:'دریاچهٔ ماه',day:'کوهستان'};
+const titleOf={night:'دریاچهٔ ماه',day:'کوهستان'};
 const artSrc=id=>Object.hasOwn(titleOf,id)?'images/'+id+'.webp':validURL(id);
-function cover(p,hero=false){
-  const src=artSrc(p.image);
-  if(!src)return '';
-  return `<img class="cover${p.image==='day'?' ink':''}" src="${esc(src)}" alt="" ${hero?'fetchpriority="high"':'loading="lazy"'} referrerpolicy="no-referrer">`;
-}
 const glyphs={
   search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   close:'<path d="m5 5 14 14m0-14L5 19"/>',

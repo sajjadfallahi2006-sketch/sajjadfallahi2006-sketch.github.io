@@ -231,3 +231,4 @@ dialog::backdrop{background:#0b0f1e77;backdrop-filter:blur(4px)}
 .row p{max-width:52em}
 .row-links{justify-content:space-between}
 .row-links .keep:before{display:none}
+html:is([data-section="library"],[data-section="read"]) :is(#welcome,#content img,#content picture,#content figure){display:none!important}

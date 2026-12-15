@@ -13,7 +13,7 @@
   <meta property="og:title" content="{{ page.headline | default: site.title | escape }}">
   <meta property="og:description" content="{{ page.blurb | default: site.description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% unless page.uid %}<meta property="og:image" content="{{ site.url }}/images/day.webp">{% endunless %}
+  {% unless page.uid %}<meta property="og:image" content="{{ site.url }}/images/day.webp?v=boat9">{% endunless %}
   <meta name="twitter:card" content="{% if page.uid %}summary{% else %}summary_large_image{% endif %}">
   <title>{% if page.headline %}{{ page.headline | escape }} | دفتر سجاد{% else %}دفتر سجاد | نوشته‌های سجاد فلاحی{% endif %}</title>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -21,11 +21,11 @@
   {% if page.uid %}<base href="../../">{% endif %}
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="vazir.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="core.js"></script>
-  <script defer src="library.js"></script>
-  <script defer src="blog.js"></script>
+  <script src="theme.js?v=boat9"></script>
+  <link rel="stylesheet" href="style.css?v=boat9">
+  <script defer src="core.js?v=boat9"></script>
+  <script defer src="library.js?v=boat9"></script>
+  <script defer src="blog.js?v=boat9"></script>
 </head>
 <body data-article="{{ page.uid | escape }}">
   <a class="skip" href="#content">پرش به محتوا</a>
@@ -68,7 +68,7 @@
         </div>
       </div>
       <div class="scene">
-        <img class="day" src="images/day.webp" width="1248" height="621" fetchpriority="high" alt="قایق کاغذی قرمز روی دریاچه، کاج و کلبه‌ای زیر آفتاب سرخ کوهستان">
+        <img class="day" src="images/day.webp?v=boat9" width="1248" height="621" fetchpriority="high" alt="قایق کاغذی قرمز روی دریاچه، کاج و کلبه‌ای زیر آفتاب سرخ کوهستان">
       </div>
     </div>
     <div id="feed">
