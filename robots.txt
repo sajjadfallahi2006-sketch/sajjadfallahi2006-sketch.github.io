@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /editor.html
-Sitemap: https://sajjadfallahi2006-sketch.github.io/sitemap.xml

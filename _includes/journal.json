@@ -1,4 +1,0 @@
-{% assign items = site.notes | sort: 'stamp' | reverse -%}
-[{% for n in items %}
-  {"id":{{ n.uid | jsonify }},"title":{{ n.headline | jsonify }},"date":{{ n.issued | jsonify }},"topic":{{ n.section | jsonify }},"summary":{{ n.blurb | jsonify }},"image":{{ n.art | jsonify }},"body":{{ n.prose | jsonify }},"stamp":{{ n.stamp | jsonify }},"tags":{{ n.keywords | jsonify }},"revision":{{ n.revision | jsonify }}}{% unless forloop.last %},{% endunless %}
-{% endfor %}]
