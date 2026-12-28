@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نورون ۱۲ | زیست‌شناسی سه‌بعدی</title>
+<style>
+*{box-sizing:border-box} @font-face{font-family:book;src:url(../vazir.woff2)}body{margin:0;background:#061322;color:#f1f7ff;font:17px/1.95 book,Tahoma,sans-serif}main{max-width:980px;margin:auto;padding:6vh 6vw}header{display:flex;justify-content:space-between;border-bottom:1px solid #264259;padding-bottom:18px;color:#67ebcf;font:600 14px/2 system-ui;letter-spacing:2px}h1{font-size:clamp(34px,6vw,62px);line-height:1.55;margin:9vh 0 15px}p{color:#bed1e2;max-width:640px}a{color:#6dead3}nav{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0}nav a,button{padding:10px 24px;color:#60e4cf;text-decoration:none;border:1px solid #36687a;border-radius:12px;background:#0d263b;font:inherit;cursor:pointer}nav :first-child{background:#65ebcf;color:#031926;font-weight:bold}footer{margin-top:8vh;border-top:1px solid #264259;padding-top:22px;font-size:14px;color:#9eb9ce}small{color:#9eb9ce}
+</style>
+<main><header dir="ltr"><span>NEURO ATLAS</span><span>12 / FA</span></header>
+<h1>از اندام تا سلول</h1>
+<p>در نورون ۱۲ مسیر یک گلبول قرمز را دنبال کن، اندام‌ها را از زوایای مختلف برش بزن و با تغییر ژن‌های والدین، احتمال به ارث رسیدن یک صفت را بررسی کن.</p>
+<nav><button id="open">شروع کاوش سه‌بعدی</button><button id="save">دانلود فایل آفلاین · ۲۱ مگابایت</button></nav>
+<div id="status" role="status" aria-live="polite"></div><noscript>برای اجرا و دریافت فایل، JavaScript را فعال کن.</noscript>
+<small>بدون نصب و ثبت‌نام. برای استفادهٔ آفلاین، فایل HTML را ذخیره و در Chrome یا Edge باز کن. نمایش سه‌بعدی به WebGL نیاز دارد.</small>
+<footer>مدل‌ها ساده‌سازی شده‌اند و برای آموزش طراحی شده‌اند. کاربرد تشخیصی ندارند.<br><a href="LICENSES.txt">منابع و مجوزها</a>　·　<a href="SHA256SUMS.txt">بررسی فایل</a>　·　<a href="https://github.com/sajjadfallahi2006-sketch/sajjadfallahi2006-sketch.github.io/tree/main/neuro-12">GitHub</a></footer>
+</main><script>
+const msg=document.querySelector('#status'),buttons=document.querySelectorAll('button')
+let local
+async function prepare(){
+ if(local)return local
+ const chunks=[],queue=Array.from({length:15},(_,i)=>i)
+ let bytes=0
+ async function worker(){
+  while(queue.length){
+   const n=queue.shift()
+   for(let j=0;j<3;j++){
+    try{
+     const r=await fetch('./data/'+n+'.txt',{cache:j?'reload':'default',signal:AbortSignal.timeout(60000)})
+     if(!r.ok)throw Error()
+     const b=await r.arrayBuffer()
+     if(b.byteLength!==(n===14?12286:1500000))throw Error()
+     chunks[n]=b;bytes+=b.byteLength
+     msg.textContent='دریافت برنامه · '+Math.floor(100*bytes/21012286).toLocaleString('fa')+'٪'
+     break
+    }catch(e){if(j===2)throw e}
+   }
+  }
+ }
+ const results=await Promise.allSettled(Array.from({length:4},worker))
+ if(results.some(r=>r.status==='rejected'))throw Error()
+ const blob=new Blob(chunks,{type:'text/html;charset=utf-8'})
+ const hash=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
+ if(Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')!=='4bf6fa1f1e1a3cdcbfda33efbdd6e8106067b294ba90232db1fb02846bd7628a')throw Error()
+ return local=URL.createObjectURL(blob)
+}
+async function run(save){
+ buttons.forEach(b=>b.disabled=true)
+ msg.textContent='آماده‌سازی…'
+ try{
+  const url=await prepare()
+  msg.textContent=''
+  if(save){
+   const a=document.createElement('a');a.download='Neuro-12-Offline.html';a.href=url
+   a.textContent='ذخیرهٔ فایل HTML';msg.append(a);a.click()
+  }else location.assign(url)
+ }catch(e){msg.textContent='دریافت فایل کامل نشد. اتصال را بررسی کن و دوباره تلاش کن.'}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+buttons[0].onclick=()=>run(false)
+buttons[1].onclick=()=>run(true)
+</script></html>

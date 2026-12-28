@@ -10,7 +10,19 @@
 
 </div>
 
-## Neuro Atlas 9.0.2
+## Neuro Atlas 12 · Browser edition
+
+[**Open in browser or download one HTML file**](https://sajjadfallahi2006-sketch.github.io/neuro-12/) · [Credits](neuro-12/LICENSES.txt) · [SHA-256](neuro-12/SHA256SUMS.txt)
+
+Explore anatomical sections, blood flow and interactive genetics in Persian. Use a WebGL-enabled browser. The download button assembles and verifies the 21 MB file locally. Save it once and open it offline. Educational preview only.
+
+<div dir="rtl">
+
+[اجرای نورون ۱۲ و دریافت فایل آفلاین](https://sajjadfallahi2006-sketch.github.io/neuro-12/) • بدون نصب، با رابط فارسی
+
+</div>
+
+## Previous release · Neuro Atlas 9.0.2
 
 Follow a red blood cell from the heart to a capillary, watch oxygen move into tissue, then zoom into a cell to explore its nucleus and mitochondria.
 
